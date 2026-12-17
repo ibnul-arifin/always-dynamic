@@ -12,7 +12,7 @@ polos**, hanya ditambah **border glass tipis** dan kilau halus di pinggir.
 - Ukuran, border, posisi, on/off, kehitaman, dan efek glass bisa diatur lewat
   **WebUI** (frostglass, aksen lavender) tanpa rebuild APK.
 
-Package: `com.always.dynamicbar`. Tidak ada branding lama.
+Package: `com.always.dynamicbar`
 
 ## Cara kerja
 
