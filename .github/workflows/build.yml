@@ -24,7 +24,7 @@ jobs:
       - name: Build Module
         run: |
           VERSION=${GITHUB_REF_NAME:-dev}
-          cd module
+          cd always_dynamic
           zip -r9 ../Always-dynamic-bar-${VERSION}.zip . -x '*.git'
           cd ..
 
