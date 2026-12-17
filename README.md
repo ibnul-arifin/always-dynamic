@@ -57,8 +57,6 @@ su -c 'am start-foreground-service -n com.always.dynamicbar/.IslandService'
 ## Config
 
 Default: `/data/adb/modules/always_dynamic_bar/config.prop`.
-Override yang lebih mudah diedit: `/sdcard/Alarms/always.dynamic.bar.conf`
-(kalau ada, file ini yang dipakai).
 
 ```properties
 width=132
