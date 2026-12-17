@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Custom</title>
+<style>
+  :root{
+    --bg:#000000; --surface:#0d0d0d; --sink:#080808;
+    --accent:#b8c6ee;; --txt:#ffffff; --muted:rgba(255,255,255,.65);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;min-height:100%;background:var(--bg);color:var(--txt);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    overflow-x:hidden}
+  .wrap{max-width:520px;margin:0 auto;padding:20px 16px 40px}
+  .head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  .mark{width:52px;height:30px;border-radius:11px;flex:none;
+    background:var(--surface);border:1px solid var(--accent)}
+  .brand{font-size:14px;font-weight:800;letter-spacing:.08em}
+  .status{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;
+    padding:7px 11px;border-radius:9px;background:var(--surface);
+    border:1px solid var(--accent);white-space:nowrap}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  .dot.off{background:var(--muted)}
+  .card{background:var(--surface);border:1px solid var(--accent);border-radius:14px;
+    padding:16px;margin-bottom:14px;
+    box-shadow:inset 2px 2px 0 #3c3d61,inset -2px -2px 0 rgba(0,0,0,.9)}
+  .label{font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--accent);font-weight:800;margin-bottom:12px}
+  .preview-stage{min-height:165px;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:14px;border-radius:11px;border:1px solid var(--accent);
+    background:var(--sink)}
+  #island{background:#050608;border:3px solid var(--accent);
+    transition:width .12s linear,height .12s linear,border-radius .12s linear,background .12s linear}
+  .preview-meta{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .chip{font-size:10px;padding:5px 9px;border-radius:7px;border:1px solid var(--accent);
+    background:var(--sink);color:var(--txt);font-variant-numeric:tabular-nums}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;
+    border-bottom:1px solid var(--accent)}
+  .row:last-child{border-bottom:0}
+  .row .name{font-size:13px;font-weight:700}
+  .row .sub{font-size:10px;color:var(--muted);margin-top:2px}
+  .switch{position:relative;width:56px;height:32px;flex:none;border-radius:9px;cursor:pointer;
+    background:var(--sink);border:2px solid var(--accent);transition:background .15s}
+  .switch::after{content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;
+    border-radius:6px;background:var(--accent);border:1px solid var(--bg);transition:transform .15s}
+  .switch.on{background:var(--accent)}
+  .switch.on::after{background:var(--bg);border-color:var(--accent);transform:translateX(23px)}
+  .slider-row{padding:10px 0 8px}
+  .slider-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px}
+  .slider-top .name{font-size:12px;font-weight:700}
+  .val{font-size:11px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;
+    padding:4px 9px;border-radius:7px;background:var(--sink);border:1px solid var(--accent)}
+  .slider-wrap{position:relative;height:26px;display:flex;align-items:center}
+  .track{position:absolute;left:0;right:0;height:14px;border-radius:999px;
+    background:var(--sink);border:2px solid var(--accent);overflow:hidden}
+  .liquid{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--accent);
+    border-radius:999px;overflow:hidden;transition:width .12s linear}
+  .liquid::before,.liquid::after{content:"";position:absolute;top:-8px;right:-12px;
+    width:28px;height:28px;background:var(--accent);border-radius:45%;opacity:.7;
+    animation:slosh 1.7s linear infinite}
+  .liquid::after{width:22px;height:22px;top:-5px;right:-16px;opacity:.45;animation-delay:-.85s}
+  @keyframes slosh{to{transform:rotate(360deg)}}
+  input[type=range]{position:relative;z-index:2;-webkit-appearance:none;appearance:none;
+    width:100%;height:26px;background:transparent;border:0;outline:none;margin:0;cursor:pointer}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;
+    border-radius:7px;background:var(--accent);border:2px solid var(--bg);cursor:pointer}
+  .presets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  button{font-family:inherit;cursor:pointer;color:var(--txt);background:var(--surface);
+    border:1px solid var(--accent);border-radius:9px;padding:11px 8px;font-size:11px;font-weight:800}
+  button.primary{grid-column:span 2;background:var(--accent);color:var(--bg);font-size:13px;padding:13px}
+  .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+  #status{margin-top:12px;font-size:11px;color:var(--muted);text-align:center;min-height:16px}
+  .hint{font-size:10px;color:var(--muted);line-height:1.5;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div class="mark"></div>
+    <div class="brand">CUSTOM</div>
+    <div class="status"><span class="dot" id="dot"></span><span id="state">Muat…</span></div>
+  </div>
+
+  <div class="card">
+    <div class="label">Pratinjau</div>
+    <div class="preview-stage">
+      <div id="island"></div>
+      <div class="preview-meta">
+        <span class="chip" id="chipSize">132 × 41 dp</span>
+        <span class="chip" id="chipMode">Portrait</span>
+        <span class="chip" id="chipBorder">Border 100%</span>
+        <span class="chip" id="chipSave">Tersimpan</span>
+      </div>
+    </div>
+    <div class="hint"></div>
+  </div>
+
+  <div class="card">
+    <div class="label">Aktif &amp; Mode</div>
+    <div class="row">
+      <div><div class="name">Aktif</div><div class="sub">Tampilkan atau sembunyikan island</div></div>
+      <div class="switch" id="sw-enabled" role="switch" aria-label="Aktif"></div>
+    </div>
+    <div class="row">
+      <div><div class="name">Landscape</div><div class="sub">Tetap tampil saat layar diputar</div></div>
+      <div class="switch" id="sw-landscape" role="switch" aria-label="Landscape"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label">Ukuran, Posisi &amp; Tampilan</div>
+    <div id="sliders"></div>
+  </div>
+
+  <div class="card">
+    <div class="label">Preset</div>
+    <div class="presets">
+      <button data-preset="kecil">Kecil</button>
+      <button data-preset="default">Default</button>
+      <button data-preset="lebar">Lebar</button>
+      <button data-preset="tipis">Tipis</button>
+    </div>
+    <div class="actions">
+      <button class="primary" id="apply">Terapkan</button>
+      <button id="reload">Muat</button>
+      <button id="reset">Reset</button>
+    </div>
+    <div id="status">Siap.</div>
+  </div>
+</div>
+
+<script type="module">
+const DEFAULTS = {
+  width:132, height:41, border:20, x:0, y:6,
+  enabled:1, landscape:1, tap_expand:0, auto_collapse_ms:5000,
+  darkness:100, glass:100
+};
+const SLIDERS = [
+  {key:'width',    name:'Lebar',         min:60,  max:300, step:1},
+  {key:'height',   name:'Tinggi',        min:20,  max:100, step:1},
+  {key:'border',   name:'Border / Bulat',min:0,   max:50,  step:1},
+  {key:'x',        name:'Geser X',       min:-200,max:200, step:1},
+  {key:'y',        name:'Jarak Tepi',    min:0,   max:200, step:1},
+  {key:'darkness', name:'Kegelapan',     min:0,   max:100, step:1},
+  {key:'glass',    name:'Efek Border',   min:0,   max:100, step:1}
+];
+const PRESETS = {
+  kecil:   {width:100,height:32,border:16,x:0,y:6,darkness:100,glass:90},
+  default: {width:132,height:41,border:20,x:0,y:6,darkness:100,glass:100},
+  lebar:   {width:210,height:46,border:23,x:0,y:6,darkness:92,glass:100},
+  tipis:   {width:132,height:26,border:13,x:0,y:8,darkness:100,glass:70}
+};
+
+let api = null, globalMode = false;
+let state = {...DEFAULTS}, saved = '';
+const $ = (s) => document.querySelector(s);
+function setStatus(t){ $('#status').textContent = t; }
+
+async function initApi(){
+  for (const spec of ['kernelsu','https://mui.kernelsu.org/kernelsu.js']) {
+    try {
+      const m = await import(spec);
+      if (m && typeof m.exec === 'function') { api = m; return; }
+    } catch (e) {}
+  }
+  if (window.ksu && typeof window.ksu.exec === 'function') {
+    api = window.ksu; globalMode = true;
+  }
+}
+
+async function run(cmd){
+  if (!api) throw new Error('API KernelSU tidak tersedia');
+  if (globalMode){
+    return await new Promise((resolve, reject) => {
+      let done = false;
+      const cb = (err, out, err2) => {
+        if (done) return; done = true;
+        if (err) reject(new Error(err2 || String(err))); else resolve(out || '');
+      };
+      try {
+        const r = api.exec(cmd, cb);
+        if (r && typeof r.then === 'function') {
+          r.then(v => { if(!done){done=true; resolve(typeof v==='string'?v:(v?.stdout||''));} })
+           .catch(e => { if(!done){done=true; reject(e);} });
+        }
+      } catch(e){ reject(e); }
+    });
+  }
+  const r = await api.exec(cmd);
+  if (typeof r === 'string') return r;
+  if (r && r.errno !== undefined && r.errno !== 0) throw new Error(r.stderr || 'exec gagal');
+  return (r && r.stdout) || '';
+}
+async function toast(msg){
+  setStatus(msg);
+  try { if (api && typeof api.toast === 'function') await api.toast(msg); } catch(e){}
+}
+
+const READ_CMD = `for f in /sdcard/Alarms/always.dynamic.bar.conf /data/adb/modules/always_dynamic_bar/config.prop /data/adb/modules_update/always_dynamic_bar/config.prop; do if [ -f "$f" ]; then echo "$f"; cat "$f"; break; fi; done`;
+
+function parseConfig(text){
+  const out = {...DEFAULTS};
+  for (const line of text.split(/\r?\n/)){
+    const m = line.match(/^\s*([a-zA-Z0-9_]+)\s*=\s*([^\s#]+)/);
+    if (!m) continue;
+    const k = m[1], v = m[2];
+    if (k === 'radius') out.border = Number(v);
+    else if (k in out) out[k] = isNaN(Number(v)) ? v : Number(v);
+  }
+  return out;
+}
+function configText(){
+  return ['width','height','border','x','y','enabled','landscape',
+    'tap_expand','auto_collapse_ms','darkness','glass']
+    .map(k => `${k}=${state[k]}`).join('\n') + '\n';
+}
+
+async function load(){
+  try {
+    const raw = await run(READ_CMD);
+    const i = raw.indexOf('\n');
+    const body = i >= 0 ? raw.slice(i + 1) : raw;
+    if (body.trim()) state = {...DEFAULTS, ...parseConfig(body)};
+    saved = JSON.stringify(state);
+    render();
+    await toast('Config terbaca.');
+  } catch (e){ await toast('Gagal membaca: ' + e.message); }
+}
+async function save(){
+  try {
+    const b64 = btoa(configText());
+    const cmd = `CFG=$(printf '%s' '${READ_CMD}' | sh | head -n 1); ` +
+      `[ -z "$CFG" ] && CFG=/data/adb/modules/always_dynamic_bar/config.prop; ` +
+      `echo '${b64}' | base64 -d > "$CFG"; sh "\${CFG%/*}/apply.sh"`;
+    await run(cmd);
+    saved = JSON.stringify(state);
+    render();
+    await toast('Diterapkan tanpa reboot.');
+  } catch (e){ await toast('Gagal menerapkan: ' + e.message); }
+}
+
+function render(){
+  for (const key of ['enabled','landscape']){
+    const el = $('#sw-' + key);
+    el.classList.toggle('on', Number(state[key]) === 1);
+    el.setAttribute('aria-checked', Number(state[key]) === 1 ? 'true' : 'false');
+  }
+  for (const s of SLIDERS){
+    const input = $('#r-' + s.key);
+    if (input) input.value = state[s.key];
+    const badge = $('#v-' + s.key);
+    if (badge) badge.textContent = state[s.key] +
+      ((s.key==='darkness'||s.key==='glass') ? '%' : ' dp');
+    const liquid = $('#l-' + s.key);
+    if (liquid) {
+      const pct = ((Number(state[s.key]) - s.min) / (s.max - s.min)) * 100;
+      liquid.style.width = Math.max(0, Math.min(100, pct)) + '%';
+    }
+  }
+  $('#state').textContent = Number(state.enabled) === 1 ? 'Aktif' : 'Nonaktif';
+  $('#dot').classList.toggle('off', Number(state.enabled) !== 1);
+  $('#chipSave').textContent = JSON.stringify(state) === saved
+    ? 'Tersimpan' : 'Belum diterapkan';
+  preview();
+}
+function preview(){
+  const land = state.landscape === 1 && window.matchMedia('(orientation: landscape)').matches;
+  const w = Number(state.width), h = Number(state.height), b = Number(state.border);
+  const scale = Math.min(1.5, 300 / Math.max(w, 1));
+  const el = $('#island');
+  el.style.width = Math.round((land ? h : w) * scale) + 'px';
+  el.style.height = Math.round((land ? w : h) * scale) + 'px';
+  el.style.borderRadius = Math.max(2, Math.round(Math.min(b, (land?w:h)/2) * scale)) + 'px';
+  const a = (0.2 + (Number(state.darkness)/100) * 0.8).toFixed(2);
+  el.style.background = `rgba(5,6,8,${a})`;
+  el.style.borderWidth = Math.max(2, Math.round(1 + Number(state.glass)/40)) + 'px';
+  $('#chipSize').textContent = w + ' × ' + h + ' dp';
+  $('#chipMode').textContent = land ? 'Landscape · Vertikal' : 'Portrait · Horizontal';
+  $('#chipBorder').textContent = 'Border ' + state.glass + '%';
+}
+
+function buildUI(){
+  $('#sliders').innerHTML = SLIDERS.map(s => `
+    <div class="slider-row">
+      <div class="slider-top"><span class="name">${s.name}</span><span class="val" id="v-${s.key}"></span></div>
+      <div class="slider-wrap">
+        <div class="track"><div class="liquid" id="l-${s.key}"></div></div>
+        <input type="range" id="r-${s.key}" min="${s.min}" max="${s.max}" step="${s.step}" />
+      </div>
+    </div>`).join('');
+  for (const s of SLIDERS){
+    $('#r-' + s.key).addEventListener('input', e => {
+      state[s.key] = Number(e.target.value);
+      render();
+    });
+  }
+  for (const key of ['enabled','landscape']){
+    $('#sw-' + key).addEventListener('click', () => {
+      state[key] = Number(state[key]) === 1 ? 0 : 1;
+      render();
+    });
+  }
+  document.querySelectorAll('[data-preset]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      Object.assign(state, DEFAULTS, PRESETS[btn.dataset.preset]);
+      render();
+      toast('Preset ' + btn.textContent + ' dipilih.');
+    });
+  });
+  $('#apply').addEventListener('click', save);
+  $('#reload').addEventListener('click', load);
+  $('#reset').addEventListener('click', () => {
+    state = {...DEFAULTS}; render(); toast('Kembali ke default. Tekan Terapkan.');
+  });
+  window.addEventListener('resize', preview);
+}
+
+buildUI();
+render();
+await initApi();
+await load();
+</script>
+</body>
+</html>
