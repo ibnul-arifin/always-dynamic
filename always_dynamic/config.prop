@@ -1,0 +1,36 @@
+#!/system/bin/sh
+#   su -c 'sh /data/adb/modules/always_dynamic_bar/apply.sh'
+
+# --- Ukuran kapsul (dp) ---
+width=134
+height=36
+
+# --- Border / sudut membulat (dp) ---
+border=30
+
+# --- Posisi ---
+# x = untuk memindahkan kapsul.
+# Portrait: geser horizontal. Landscape: geser vertikal di sisi kiri.
+x=0
+# y = jarak dari pinggir layar.
+# Portrait: jarak dari atas. Landscape: jarak dari kiri.
+y=6
+
+# --- On / off ---
+# 1 = island tampil, 0 = island disembunyikan.
+enabled=1
+# 1 = island tetap tampil saat landscape (di sisi kiri, vertikal).
+# 0 = island hilang saat landscape.
+landscape=1
+
+# jgn di ubah.
+tap_expand=0
+auto_collapse_ms=5000
+
+# --- Kehitaman island ---
+# 0 = transparan, 100 = irenk
+darkness=100
+
+# --- Efek glass di border ---
+# 0 = tanpa kilau/border, 100 = efek gaylas
+glass=100

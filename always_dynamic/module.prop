@@ -1,0 +1,7 @@
+id=always_dynamic_bar
+name=Always Dynamic Bar (XOS 17)
+version=1.0
+versionCode=1
+author=ibnul
+description=always dynamic
+banner=webroot/banner.png
