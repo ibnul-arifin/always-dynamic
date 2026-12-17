@@ -14,7 +14,7 @@ jobs:
 
       - name: Cek Sintaks Module
         run: 
-          find module -type f -name "*.sh" -exec bash -n {} +
+          find always-dynamic -type f -name "*.sh" -exec bash -n {} +
 
       - uses: actions/setup-java@v5
         with:
